@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Kimberley's 30th Birthday!",
-  description: "You're invited.",
+  description: "You're invited. This is the invite. Click to open.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
