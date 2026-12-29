@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: Tahoma, Arial, "Arimo", sans-serif;
+  --font-wordart: Impact, "Oswald", "Arial Narrow", sans-serif;
+}
+
+body {
+  background: white;
+  color: black;
+  font-family: Arial, Arimo, sans-serif;
+}
+
+.rotate-prompt {
+  display: none;
+}
+
+@media (max-width: 639px) and (orientation: portrait) {
+  .presentation {
+    display: none;
+  }
+
+  .rotate-prompt {
+    display: block;
+    max-width: 18rem;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+}
+
+.slide-frame {
+  container-type: inline-size;
+}
+
+.slide-inner {
+  padding: 2.5cqw 5cqw;
+}
+
+.wordart-heading svg {
+  max-height: 9cqw;
+  width: auto;
+  max-width: 100%;
+}
+
+.wordart-heading:first-child:is(h1) svg {
+  max-height: 14cqw;
+}
+
+.cover-subtitle,
+.slide-bullets {
+  font-size: 2.5cqw;
+  line-height: 1.2;
+}
+
+.cover-subtitle {
+  margin-top: 0.5cqw;
+}
+
+.cover-photos {
+  width: 48cqw;
+  max-width: 100%;
+  margin-top: 2cqw;
+}
+
+.cover-photos > div {
+  gap: 1cqw;
+}
+
+.slide-layout {
+  margin-top: 1.5cqw;
+  gap: 3cqw;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr);
+  align-items: center;
+}
+
+.topic-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.35fr);
+}
+
+.plan-slide .wordart-heading svg {
+  margin-inline: auto;
+}
+
+.plan-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5cqw;
+}
+
+.plan-copy {
+  text-align: center;
+  font-size: 3.2cqw;
+  line-height: 1.2;
+}
+
+.slide-bullets {
+  margin-top: 1.5cqw;
+}
+
+.slide-layout .slide-bullets {
+  margin-top: 0;
+}
+
+.slide-bullets > li:not(:last-child) {
+  margin-block-end: 1cqw;
+}
+
+.premise-photos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1cqw;
+}
+
+.premise-photos img {
+  height: 14cqw;
+}
+
+.slide-pen {
+  height: 28cqw;
+}
+
+.rsvp-button {
+  min-height: min(56px, 9cqw);
+  padding: 1.4cqw 2cqw;
+  font-size: 2.6cqw;
+}
+
+.rsvp-copy {
+  margin-bottom: 1.5cqw;
+  font-size: 2.5cqw;
+  line-height: 1.2;
+}
+
+@keyframes slide-rotate-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes reveal-bounce {
+  0% { opacity: 0; transform: translateY(-20px) scale(0.85); }
+  55% { opacity: 1; transform: translateY(7px) scale(1.05); }
+  75% { transform: translateY(-4px) scale(0.98); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide-enter {
+    animation: slide-rotate-in 650ms ease-out both;
+  }
+
+  .reveal-bounce {
+    animation: reveal-bounce 550ms ease-out both;
+  }
+}
