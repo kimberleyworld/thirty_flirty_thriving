@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: "You're invited. This is the invite. Click to open.",
   manifest: `${basePath}/manifest.webmanifest`,
   appleWebApp: {
-    capable: true,
+    capable: false,
     statusBarStyle: "default",
     title: "Kimberley's 30th",
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

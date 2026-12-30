@@ -15,12 +15,6 @@ body {
   display: none;
 }
 
-.fullscreen-prompt-button {
-  gap: 0.5rem;
-  min-height: 44px;
-  margin-inline: auto;
-}
-
 @media (max-width: 639px) and (orientation: portrait) {
   .presentation {
     display: none;
@@ -53,28 +47,27 @@ body {
   max-height: 14cqw;
 }
 
-@media (max-width: 639px) and (orientation: landscape) {
+@media (orientation: landscape) {
   .presentation {
     position: relative;
+    width: 100%;
+    max-width: min(100%, calc((100dvh - 20px) * 16 / 9));
   }
 
   .presentation > nav {
     position: absolute;
     z-index: 20;
-    left: 0.5rem;
-    right: 0.5rem;
-    bottom: 0.5rem;
+    top: 50%;
+    width: calc(100% + 120px);
+    left: -60px;
+    right: auto;
     margin: 0;
     justify-content: space-between;
-    pointer-events: none;
+    transform: translateY(-50%);
   }
 
   .presentation > nav button {
     pointer-events: auto;
-  }
-
-  .presentation > nav .fullscreen-button {
-    margin-inline: auto;
   }
 
   .slide-inner {

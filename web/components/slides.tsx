@@ -56,7 +56,7 @@ export function Signup({ revealed }: SlideProps) {
       <WordArt title="See you there!" level={2} />
       <div className="slide-layout mt-5 grid gap-6 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)] sm:items-center sm:gap-10">
         <div>
-          <p className="rsvp-copy">Please RSVP by joining the WhatsApp group. just important party updates.</p>
+          <p className="rsvp-copy">Please RSVP by clicking the button below which will add you to the WhatsApp group. just important party updates.</p>
           <div>
             {whatsappGroup ? (
               <a className={rsvpButton} href={whatsappGroup} target="_blank" rel="noreferrer">RSVP</a>
