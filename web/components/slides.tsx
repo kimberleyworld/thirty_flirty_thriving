@@ -14,11 +14,11 @@ function revealClass(visible: boolean) {
   return visible ? "reveal-bounce" : "invisible";
 }
 
-function PhotoStrip({ photos, revealed, firstStep, cover = false }: { photos: Photo[]; revealed: number; firstStep: number; cover?: boolean }) {
+function PhotoStrip({ photos, revealed, firstStep, cover = false, revealAll = false }: { photos: Photo[]; revealed: number; firstStep: number; cover?: boolean; revealAll?: boolean }) {
   return (
     <div className={`grid gap-3 ${cover ? "grid-cols-3" : "grid-cols-2"}`}>
       {photos.map((photo, index) => (
-        <div key={photo.src} className={cover ? undefined : revealClass(revealed >= firstStep + index)} aria-hidden={!cover && revealed < firstStep + index}>
+        <div key={photo.src} className={cover || revealAll ? undefined : revealClass(revealed >= firstStep + index)} aria-hidden={!cover && !revealAll && revealed < firstStep + index}>
           <div className={`relative overflow-hidden ${cover ? "aspect-[3/4]" : "aspect-square"}`}>
             <Image
               src={imagePath(photo.src)}
@@ -56,16 +56,16 @@ export function Signup({ revealed }: SlideProps) {
       <WordArt title="See you there!" level={2} />
       <div className="slide-layout mt-5 grid gap-6 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)] sm:items-center sm:gap-10">
         <div>
-          <p className={`rsvp-copy ${revealClass(revealed >= 1)}`} aria-hidden={revealed < 1}>Please RSVP by joining this WhatsApp group. Low noise, just important party updates.</p>
-          <div className={revealClass(revealed >= 2)} aria-hidden={revealed < 2} inert={revealed < 2}>
+          <p className="rsvp-copy">Please RSVP by joining the WhatsApp group. just important party updates.</p>
+          <div>
             {whatsappGroup ? (
-              <a className={rsvpButton} href={whatsappGroup} target="_blank" rel="noreferrer">Join WhatsApp group</a>
+              <a className={rsvpButton} href={whatsappGroup} target="_blank" rel="noreferrer">RSVP</a>
             ) : (
-              <button type="button" className={`${rsvpButton} cursor-not-allowed`} disabled>Join WhatsApp group</button>
+              <button type="button" className={`${rsvpButton} cursor-not-allowed`} disabled>RSVP</button>
             )}
           </div>
         </div>
-        <PhotoStrip revealed={revealed} firstStep={3} photos={[
+        <PhotoStrip revealed={revealed} firstStep={3} revealAll photos={[
           { src: "/images/snow3.jpeg", alt: "Fluffy cat relaxing on a blanket" },
           { src: "/images/shoe.jpeg", alt: "Silver shoe in colorful party lights" },
         ]} />
@@ -115,9 +115,9 @@ export function Presenting({ revealed }: SlideProps) {
       <WordArt title="Want to present?" level={2} />
       <div className="slide-layout mt-5 grid gap-6 sm:mt-8 sm:items-center">
         <ul className={bulletList}>
-          <li className={revealClass(revealed >= 1)} aria-hidden={revealed < 1}>There will be limited presentation slots.</li>
-          <li className={revealClass(revealed >= 2)} aria-hidden={revealed < 2}>Each presentation must be no longer than 3 minutes.</li>
-          <li className={revealClass(revealed >= 4)} aria-hidden={revealed < 4}>Please dm me if you want to present.</li>
+          <li className={revealClass(revealed >= 1)} aria-hidden={revealed < 1}>make your slide show and send to me pre party or bring a memory stick</li>
+          <li className={revealClass(revealed >= 2)} aria-hidden={revealed < 2}>presentations should be no longer than 5 minutes.</li>
+          <li className={revealClass(revealed >= 4)} aria-hidden={revealed < 4}>dm me if you want to present, first come first serve, limited slots!!!</li>
         </ul>
         <Image src={imagePath("/images/30-Flirty-Thriving-Playlist.gif")} alt="An animated scene from 13 Going on 30" width={496} height={258} unoptimized className="h-auto w-full" />
       </div>

@@ -1,0 +1,9 @@
+{
+  "name": "Kimberley's 30th Birthday",
+  "short_name": "30th Birthday",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#fff8e7",
+  "theme_color": "#fff8e7"
+}
