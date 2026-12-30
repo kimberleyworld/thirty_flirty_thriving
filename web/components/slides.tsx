@@ -36,7 +36,7 @@ function PhotoStrip({ photos, revealed, firstStep, cover = false, revealAll = fa
 
 export function Cover({ revealed }: SlideProps) {
   return (
-    <div className="mx-auto w-full text-center">
+    <div className="cover-slide mx-auto w-full text-center">
       <WordArt title="You're invited to my 30th" />
       <p className="cover-subtitle mt-1 text-[clamp(1.15rem,3.2vw,2rem)] sm:mt-3">Sat 24th April - ppt party - save the date</p>
       <div className="cover-photos mx-auto mt-7 w-full max-w-[min(750px,max(180px,calc((100dvh-400px)*1.8)))] sm:mt-8">

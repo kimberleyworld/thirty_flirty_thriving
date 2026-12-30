@@ -21,6 +21,16 @@ function advance({ current, revealed }: Position): Position {
   return { current: (current + 1) % slides.length, revealed: 0 };
 }
 
+function goBackPosition({ current, revealed }: Position): Position {
+  if (revealed > 0) return { current, revealed: revealed - 1 };
+  if (current === 0) {
+    const previous = slides.length - 1;
+    return { current: previous, revealed: slides[previous].steps };
+  }
+  const previous = current - 1;
+  return { current: previous, revealed: slides[previous].steps };
+}
+
 function Icon({ name }: { name: "left" | "right" | "restart" }) {
   const paths = {
     left: "M19 12H5m6-6-6 6 6 6",
@@ -33,8 +43,39 @@ function Icon({ name }: { name: "left" | "right" | "restart" }) {
 export default function Slideshow() {
   const [{ current, revealed }, setPosition] = useState<Position>({ current: 0, revealed: 0 });
   const isRestart = current === slides.length - 1 && revealed === slides[current].steps;
-  const goBack = () => setPosition((value) => value.current === 0 ? value : { current: value.current - 1, revealed: 0 });
+  const advancePosition = () => setPosition((value) => {
+    const next = advance(value);
+    window.history.pushState({ slideshow: next }, "", window.location.href);
+    return next;
+  });
+  const goBack = () => setPosition((value) => {
+    const next = goBackPosition(value);
+    if (next.current !== value.current || next.revealed !== value.revealed) {
+      window.history.pushState({ slideshow: next }, "", window.location.href);
+    }
+    return next;
+  });
   const Slide = slides[current].component;
+
+  useEffect(() => {
+    window.history.replaceState({ slideshow: { current: 0, revealed: 0 } }, "", window.location.href);
+    function onPopState(event: PopStateEvent) {
+      const next = event.state?.slideshow as Position | undefined;
+      if (
+        next &&
+        Number.isInteger(next.current) &&
+        next.current >= 0 &&
+        next.current < slides.length &&
+        Number.isInteger(next.revealed) &&
+        next.revealed >= 0 &&
+        next.revealed <= slides[next.current].steps
+      ) {
+        setPosition(next);
+      }
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -42,8 +83,18 @@ export default function Slideshow() {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
         setPosition((value) => event.key === "ArrowRight"
-          ? advance(value)
-          : value.current === 0 ? value : { current: value.current - 1, revealed: 0 });
+          ? (() => {
+              const next = advance(value);
+              window.history.pushState({ slideshow: next }, "", window.location.href);
+              return next;
+            })()
+          : (() => {
+              const next = goBackPosition(value);
+              if (next.current !== value.current || next.revealed !== value.revealed) {
+                window.history.pushState({ slideshow: next }, "", window.location.href);
+              }
+              return next;
+            })());
       }
     }
     window.addEventListener("keydown", onKey);
@@ -55,10 +106,10 @@ export default function Slideshow() {
       className="flex h-dvh items-center justify-center overflow-hidden bg-[#fff8e7] p-[10px]"
       onClick={(event) => {
         if (event.target instanceof Element && event.target.closest(".rotate-prompt, a, button, input, select, textarea, [contenteditable]")) return;
-        setPosition(advance);
+        advancePosition();
       }}
     >
-      <div className="rotate-prompt" role="status">Please turn your phone sideways to view the presentation.</div>
+      <div className="rotate-prompt" role="status">Please turn your phone sideways to view invite xoxoxo.</div>
       <div className="presentation flex w-full max-w-[min(100%,calc((100dvh-74px)*16/9))] flex-col">
         <section
           key={current}
@@ -72,8 +123,8 @@ export default function Slideshow() {
         </section>
         <nav aria-label="Slideshow controls" className="mt-[10px] flex shrink-0 justify-center gap-2">
           <span role="status" className="sr-only">Slide {current + 1} of {slides.length}: {slides[current].label}</span>
-          <button aria-label="Previous slide" aria-controls="slide" onClick={goBack} disabled={current === 0} className={button}><Icon name="left" /></button>
-          <button aria-label={isRestart ? "Start slideshow over" : revealed < slides[current].steps ? "Reveal next item" : "Next slide"} aria-controls="slide" onClick={() => setPosition(advance)} className={button}><Icon name={isRestart ? "restart" : "right"} /></button>
+          <button aria-label="Previous slide" aria-controls="slide" onClick={goBack} className={button}><Icon name="left" /></button>
+          <button aria-label={isRestart ? "Start slideshow over" : revealed < slides[current].steps ? "Reveal next item" : "Next slide"} aria-controls="slide" onClick={advancePosition} className={button}><Icon name={isRestart ? "restart" : "right"} /></button>
         </nav>
       </div>
     </main>

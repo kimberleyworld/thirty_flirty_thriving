@@ -68,6 +68,17 @@ body {
 
   .presentation > nav button {
     pointer-events: auto;
+    border-width: 2px;
+    border-color: #111;
+    background: #fffdf2;
+  }
+
+  .cover-slide .wordart-heading {
+    max-width: 78cqw;
+  }
+
+  .cover-slide .wordart-heading svg {
+    max-height: 11cqw;
   }
 
   .slide-inner {
@@ -158,6 +169,19 @@ body {
   min-height: min(56px, 9cqw);
   padding: 1.4cqw 2cqw;
   font-size: 2.6cqw;
+  font-weight: 400;
+  border-width: 2px;
+  border-color: #111;
+  background: #fffdf2;
+  box-shadow:
+    0 0 0 2px rgba(255, 221, 64, 0.95),
+    0 0 12px 4px rgba(255, 183, 0, 0.7),
+    inset 1px 1px 0 white;
+}
+
+.rsvp-button:hover,
+.rsvp-button:focus-visible {
+  font-weight: 700;
 }
 
 .rsvp-copy {
