@@ -94,6 +94,24 @@ body {
   }
 }
 
+@media (orientation: landscape) and (max-width: 960px), (orientation: landscape) and (pointer: coarse) {
+  .cover-slide .wordart-desktop {
+    display: none;
+  }
+
+  .cover-slide .wordart-mobile {
+    display: block;
+  }
+
+  .cover-slide .wordart-heading {
+    max-width: 78cqw;
+  }
+
+  .cover-slide .wordart-heading .wordart-mobile {
+    max-height: 24cqw;
+  }
+}
+
 .cover-subtitle,
 .slide-bullets {
   font-size: 2.5cqw;

@@ -43,18 +43,12 @@ function Icon({ name }: { name: "left" | "right" | "restart" }) {
 export default function Slideshow() {
   const [{ current, revealed }, setPosition] = useState<Position>({ current: 0, revealed: 0 });
   const isRestart = current === slides.length - 1 && revealed === slides[current].steps;
-  const advancePosition = () => setPosition((value) => {
-    const next = advance(value);
+  const applyPosition = (next: Position) => {
+    setPosition(next);
     window.history.pushState({ slideshow: next }, "", window.location.href);
-    return next;
-  });
-  const goBack = () => setPosition((value) => {
-    const next = goBackPosition(value);
-    if (next.current !== value.current || next.revealed !== value.revealed) {
-      window.history.pushState({ slideshow: next }, "", window.location.href);
-    }
-    return next;
-  });
+  };
+  const advancePosition = () => applyPosition(advance({ current, revealed }));
+  const goBack = () => applyPosition(goBackPosition({ current, revealed }));
   const Slide = slides[current].component;
 
   useEffect(() => {
@@ -82,24 +76,14 @@ export default function Slideshow() {
       if (window.matchMedia("(max-width: 639px) and (orientation: portrait)").matches || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable]"))) return;
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
-        setPosition((value) => event.key === "ArrowRight"
-          ? (() => {
-              const next = advance(value);
-              window.history.pushState({ slideshow: next }, "", window.location.href);
-              return next;
-            })()
-          : (() => {
-              const next = goBackPosition(value);
-              if (next.current !== value.current || next.revealed !== value.revealed) {
-                window.history.pushState({ slideshow: next }, "", window.location.href);
-              }
-              return next;
-            })());
+        applyPosition(event.key === "ArrowRight"
+          ? advance({ current, revealed })
+          : goBackPosition({ current, revealed }));
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [current, revealed]);
 
   return (
     <main

@@ -1,11 +1,11 @@
-export function WordArt({ title = "My 30th Birthday!", level = 1 }: { title?: string; level?: 1 | 2 }) {
+export function WordArt({ title = "My 30th Birthday!", level = 1, mobileLines }: { title?: string; level?: 1 | 2; mobileLines?: [string, string] }) {
   const Heading = level === 1 ? "h1" : "h2";
   const width = level === 1 ? 950 : Math.max(300, title.length * 65);
 
   return (
     <Heading className="wordart-heading w-full">
       <span className="sr-only">{title}</span>
-      <svg aria-hidden="true" className={`block w-full ${level === 1 ? "mx-auto" : ""}`} style={{ maxWidth: level === 1 ? width : width * 0.7 }} viewBox={`0 0 ${width} 160`}>
+      <svg aria-hidden="true" className={`wordart-desktop block w-full ${level === 1 ? "mx-auto" : ""}`} style={{ maxWidth: level === 1 ? width : width * 0.7 }} viewBox={`0 0 ${width} 160`}>
         <defs>
           <linearGradient id="wordart-rainbow" x1="30" x2={width - 30} y1="0" y2="0" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#862580" /><stop offset=".19" stopColor="#a72e30" />
@@ -18,6 +18,26 @@ export function WordArt({ title = "My 30th Birthday!", level = 1 }: { title?: st
         <use href="#wordart-letters" transform="matrix(1 0 .38 .31 -45 93)" fill="#a5a5a5" />
         <use href="#wordart-letters" fill="url(#wordart-rainbow)" />
       </svg>
+      {mobileLines && (
+        <svg aria-hidden="true" className="wordart-mobile mx-auto hidden w-full" viewBox="0 0 950 260">
+          <defs>
+            <linearGradient id="wordart-rainbow-mobile" x1="30" x2="920" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#862580" /><stop offset=".19" stopColor="#a72e30" />
+              <stop offset=".34" stopColor="#ad5b03" /><stop offset=".46" stopColor="#8e7400" />
+              <stop offset=".62" stopColor="#497a10" /><stop offset=".79" stopColor="#124d85" />
+              <stop offset="1" stopColor="#561780" />
+            </linearGradient>
+            <text id="wordart-letters-mobile-1" className="font-wordart" x="31" y="105" fontSize="123" fontWeight="700" textLength="888" lengthAdjust="spacingAndGlyphs">{mobileLines[0]}</text>
+            <text id="wordart-letters-mobile-2" className="font-wordart" x="31" y="225" fontSize="123" fontWeight="700" textLength="888" lengthAdjust="spacingAndGlyphs">{mobileLines[1]}</text>
+          </defs>
+          {mobileLines.map((_, index) => (
+            <g key={index}>
+              <use href={`#wordart-letters-mobile-${index + 1}`} transform={index === 0 ? "matrix(1 0 .38 .31 -45 81)" : "matrix(1 0 .38 .31 -45 201)"} fill="#a5a5a5" />
+              <use href={`#wordart-letters-mobile-${index + 1}`} fill="url(#wordart-rainbow-mobile)" />
+            </g>
+          ))}
+        </svg>
+      )}
     </Heading>
   );
 }
